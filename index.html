@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Little Things...</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for retro/kawaii vibe and typewriter script -->
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;1,400&family=Special+Elite&family=Fredoka:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- VINTAGE 90S CRT & GRAIN OVERLAYS -->
+    <div class="grain-overlay"></div>
+    <div class="crt-scanlines"></div>
+
+    <!-- CANVAS FOR KAWAII EMOJI RAIN -->
+    <canvas id="rainCanvas"></canvas>
+
+    <!-- SECTION 1: LANDING PAGE -->
+    <section id="landing-page" class="active">
+        <div class="corner-decor top-right">🌸✨</div>
+        <div class="corner-decor bottom-left">✨🌸</div>
+        <div class="intro-content">
+            <h1 class="cursive-text">the little things i never wanna forget...</h1>
+            <button id="open-memories-btn" class="open-btn">Open Memories... 💌</button>
+        </div>
+    </section>
+
+    <!-- SECTION 2: CASSETTE / TYPEWRITER LETTERS -->
+    <section id="player-page">
+        <div class="player-container">
+            <!-- Retro Cassette Deck -->
+            <div class="cassette-deck">
+                <div class="cassette-body">
+                    <div class="tape-wheels">
+                        <div class="wheel left-wheel"></div>
+                        <div class="wheel right-wheel"></div>
+                    </div>
+                    <div class="tape-window"></div>
+                    <div class="tape-label" id="current-track-title">TRACK 01</div>
+                </div>
+            </div>
+
+            <!-- Clear Letter Screen with Typewriter Effect -->
+            <div class="letter-box">
+                <h2 id="letter-title"></h2>
+                <h4 id="letter-subtitle"></h4>
+                <div class="letter-scroll">
+                    <p id="letter-content" class="typewriter-text"></p>
+                </div>
+            </div>
+
+            <!-- Player Controls -->
+            <div class="controls">
+                <button id="prev-btn" class="control-btn">⏮ Prev</button>
+                <button id="next-btn" class="control-btn">Next ⏭</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: THE GRAND FINALE -->
+    <section id="finale-page">
+        <div class="finale-wrapper">
+            <!-- Walking Teddy and Bouquet Container -->
+            <div class="teddy-container" id="teddy-container">
+                <!-- Replace these with your direct transparent-bg image links -->
+                <img id="teddy-plush" src="https://i.ibb.co/689N9hY/teddy-nobg.png" alt="Teddy Bear" class="teddy-sprite">
+                <img id="bouquet" src="https://i.ibb.co/3W6qWq9/bouquet-nobg.png" alt="Bouquet" class="bouquet-sprite">
+            </div>
+
+            <!-- Happy Birthday Headline -->
+            <h1 id="birthday-title" class="fade-in-text hidden">✨ HAPPY BIRTHDAY MY LOVE!!! ✨</h1>
+
+            <!-- The Scroll Rollers / Unraveling Promise -->
+            <div id="promise-scroll" class="scroll-container hidden">
+                <div class="scroll-roller-top">🌸 💌 🌸</div>
+                <div class="scroll-content">
+                    <h3 class="promise-headline">My Promise To You</h3>
+                    <p>I don't know what the future is going to look like, and I don't know where life is going to take us, but I do know one thing...</p>
+                    <p class="love-highlight">I want to keep choosing you.</p>
+                    <p>I promise to keep being the annoying person who teases you, laughs at your dumb jokes, remembers the little things, and reminds you how much you matter.</p>
+                    <p>I promise that even when things get hard, I'll still be cheering for you in my own chaotic way :3</p>
+                    <p>Thank you for being someone I can laugh with, talk to, and make memories with.</p>
+                    <p>So yeah... you're stuck with me now BLEHHHH :P</p>
+                    <p class="scroll-signature">Thanks for not getting rid of me, even when I was a "dude" named Tenge 😭🙏…</p>
+                </div>
+                <div class="scroll-roller-bottom">🎀 🧸 🎀</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hidden YouTube API Target -->
+    <div id="yt-player"></div>
+
+    <!-- YouTube API Framework -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="script.js"></script>
+</body>
+</html>
