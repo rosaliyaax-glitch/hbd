@@ -1,0 +1,456 @@
+/* --- Global Aesthetics & Vintage Paper Palette --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #f7ebe1; /* Warm cream-pink aesthetic */
+    background-image: radial-gradient(rgba(224, 169, 175, 0.3) 1px, transparent 0);
+    background-size: 20px 20px;
+    font-family: 'Fredoka', sans-serif;
+    color: #4a2820;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- 90s Noise / CRT Retro Overlays --- */
+.grain-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.crt-scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.04) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* --- Kawaii Rain Canvas --- */
+#rainCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* --- Structure Control --- */
+section {
+    display: none;
+    width: 100%;
+    max-width: 700px;
+    padding: 25px;
+    text-align: center;
+    z-index: 2;
+}
+
+section.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: transitionIn 0.8s ease forwards;
+}
+
+@keyframes transitionIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* --- SECTION 1: LANDING PAGE --- */
+#landing-page {
+    position: relative;
+    height: 60vh;
+    border: 3px solid #eabfc4;
+    border-radius: 20px;
+    background: rgba(255, 252, 247, 0.8);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 10px 30px rgba(184, 134, 141, 0.15);
+}
+
+.cursive-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 2.2rem;
+    font-weight: 400;
+    margin-bottom: 50px;
+    color: #6a3e37;
+    line-height: 1.6;
+}
+
+.corner-decor {
+    position: absolute;
+    font-size: 1.8rem;
+}
+.top-right { top: 20px; right: 20px; }
+.bottom-left { bottom: 20px; left: 20px; }
+
+.open-btn {
+    background: #e5989b;
+    border: none;
+    color: white;
+    padding: 15px 35px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(229, 152, 155, 0.4);
+    transition: all 0.3s ease;
+}
+
+.open-btn:hover {
+    background: #b5828c;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(181, 130, 140, 0.5);
+}
+
+/* --- SECTION 2: CASSETTE PLAYER DECK --- */
+.player-container {
+    background: rgba(255, 255, 255, 0.9);
+    border: 3px solid #f2d4d7;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(184, 134, 141, 0.15);
+    width: 100%;
+}
+
+/* Handcrafted CSS Retro Cassette */
+.cassette-deck {
+    width: 250px;
+    height: 150px;
+    background: #3a302e;
+    border-radius: 12px;
+    margin: 0 auto 25px;
+    position: relative;
+    padding: 10px;
+    border: 4px solid #5a4b48;
+    box-shadow: inset 0 0 15px #000;
+}
+
+.cassette-body {
+    width: 100%;
+    height: 100%;
+    background: #d4a373; /* Golden retro label color */
+    border-radius: 8px;
+    position: relative;
+    border: 2px solid #3a302e;
+    overflow: hidden;
+}
+
+.tape-wheels {
+    display: flex;
+    justify-content: space-between;
+    width: 120px;
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.wheel {
+    width: 35px;
+    height: 35px;
+    background: #1c1514;
+    border-radius: 50%;
+    border: 5px dotted #fff;
+    animation: spin 3s linear infinite;
+    animation-play-state: running;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+.tape-window {
+    width: 70px;
+    height: 20px;
+    background: rgba(0,0,0,0.7);
+    border-radius: 4px;
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 2px solid #5a4b48;
+}
+
+.tape-label {
+    position: absolute;
+    top: 10px;
+    width: 90%;
+    left: 5%;
+    background: #fffdf9;
+    font-family: 'Special Elite', monospace;
+    font-size: 0.85rem;
+    color: #3a302e;
+    text-align: center;
+    border-radius: 3px;
+    padding: 2px 0;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Clear Letters Area with Typewriter Formatting */
+.letter-box {
+    background: #fffefb;
+    border: 2px dashed #e8c2c6;
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+    text-align: left;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+.letter-box h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: #6d4c41;
+    margin-bottom: 5px;
+}
+
+.letter-box h4 {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.9rem;
+    color: #b5828c;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.letter-scroll {
+    overflow-y: auto;
+    flex-grow: 1;
+    padding-right: 8px;
+}
+
+.typewriter-text {
+    font-family: 'Courier Prime', monospace;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #4e342e;
+    white-space: pre-wrap;
+    border-right: 2px solid #b5828c; /* blinking cursor */
+    animation: blinkCursor 0.75s step-end infinite;
+}
+
+@keyframes blinkCursor {
+    from, to { border-color: transparent }
+    50% { border-color: #b5828c; }
+}
+
+.letter-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.letter-scroll::-webkit-scrollbar-thumb {
+    background: #eabfc4;
+    border-radius: 3px;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: space-between;
+}
+
+.control-btn {
+    background: #b5828c;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(181, 130, 140, 0.3);
+    transition: background 0.2s, transform 0.1s;
+}
+
+.control-btn:hover {
+    background: #e5989b;
+}
+.control-btn:active {
+    transform: translateY(1px);
+}
+
+/* --- SECTION 3: GRAND FINALE PAGE --- */
+#finale-page {
+    max-width: 900px;
+}
+
+.finale-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Teddy Container */
+.teddy-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin-bottom: 25px;
+    transform: scale(0.01);
+    opacity: 0;
+    transition: all 4.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Walking Trigger */
+.teddy-container.walks-in {
+    transform: scale(1.15);
+    opacity: 1;
+}
+
+.teddy-sprite {
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    animation: waddle 0.65s infinite alternate ease-in-out;
+}
+
+.bouquet-sprite {
+    width: 75px;
+    position: absolute;
+    bottom: 20px;
+    left: 80px;
+    z-index: 5;
+    animation: bouquetWobble 0.65s infinite alternate ease-in-out;
+}
+
+@keyframes waddle {
+    0% { transform: translateY(0) rotate(-4deg); }
+    100% { transform: translateY(-8px) rotate(4deg); }
+}
+
+@keyframes bouquetWobble {
+    0% { transform: translateY(0) rotate(-2deg); }
+    100% { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* Beautiful Birthday Title styling */
+#birthday-title {
+    font-family: 'Special Elite', monospace;
+    font-size: 2.1rem;
+    margin: 20px 0;
+    color: #e5989b;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.fade-in-text {
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.fade-in-text.visible {
+    opacity: 1;
+}
+
+/* --- THE ULTIMATE AMZING SCROLL --- */
+.scroll-container {
+    background: #fffcf4;
+    border-left: 5px solid #d4a373;
+    border-right: 5px solid #d4a373;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.12);
+    width: 100%;
+    max-width: 550px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 3.5s cubic-bezier(0.1, 1, 0.1, 1), opacity 2s ease;
+    border-radius: 4px;
+}
+
+.scroll-container.unravel {
+    max-height: 1200px; /* Open size */
+    opacity: 1;
+}
+
+.scroll-roller-top {
+    background: #d4a373;
+    color: white;
+    padding: 8px 0;
+    font-size: 1.1rem;
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.scroll-roller-bottom {
+    background: #d4a373;
+    color: white;
+    padding: 8px 0;
+    font-size: 1.1rem;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+
+.scroll-content {
+    padding: 35px 25px;
+}
+
+.promise-headline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.8rem;
+    color: #b5828c;
+    margin-bottom: 25px;
+    border-bottom: 1px dashed #e5989b;
+    padding-bottom: 10px;
+}
+
+.scroll-content p {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #5c3a35;
+}
+
+.love-highlight {
+    font-family: 'Playfair Display', serif !important;
+    font-style: italic;
+    font-size: 1.4rem !important;
+    color: #e5989b;
+    font-weight: 700;
+}
+
+.scroll-signature {
+    font-family: 'Courier Prime', monospace !important;
+    font-size: 0.95rem !important;
+    margin-top: 30px;
+    color: #8c736e !important;
+    line-height: 1.5;
+}
+
+.hidden {
+    display: none !important;
+}
+
+#yt-player {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+}
